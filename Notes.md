@@ -16,27 +16,31 @@ console.log(mySearchResult);
 
 myNewNote = await authOsmRequest.createNote(1.0, 13.5, 'Mycomment');
 
-console.log(myNewNote[0]);
+console.log(myNewNote);
 
-console.table('comments content for the created note', myNewNote[0].comments);
+// Comments content for the created note
+console.table(myNewNote.comments);
 
-myNewNoteId = myNewNote[0].id;
+myNewNoteId = myNewNote.id;
 
 console.log('id of created note', myNewNoteId);
 
 noteClosed = await authOsmRequest.closeNote(myNewNoteId, 'End close note');
 
-console.table('comments content for the closed note', noteClosed[0].comments);
+// Comments content for the closed note
+console.table(noteClosed.comments);
 
 noteReopened = await authOsmRequest.reopenNote(myNewNoteId, 'Reopen note');
 
-console.table('comments content for the reopened note', noteReopened[0].comments);
+// Comments content for the reopened note
+console.table(noteReopened.comments);
 
 // Add two comments
 await authOsmRequest.commentNote(myNewNoteId, 'My first comment');
 await authOsmRequest.commentNote(myNewNoteId, 'My second comment');
 
-fetchNoteWithoutOperation = await authOsmRequest.fetchNote(myNewNote[0].id);
+fetchNoteWithoutOperation = await authOsmRequest.fetchNote(myNewNoteId);
 
-console.table('comments content for the fetched note', fetchNoteWithoutOperation[0].comments);
+// Comments content for the fetched note
+console.table(fetchNoteWithoutOperation.comments);
 ```
